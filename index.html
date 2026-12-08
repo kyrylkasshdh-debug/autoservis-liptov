@@ -2,305 +2,294 @@
 <html lang="sk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AutoServis Liptov – autoservis a pneuservis Ružomberok</title>
-<meta name="description" content="Autoservis a pneuservis v Ružomberku. Výmena oleja, diagnostika, pneuservis, brzdy a klimatizácia. Objednajte sa online.">
+<meta name="description" content="Autoservis a pneuservis v Ružomberku. Kalkulačka ceny, fotodokumentácia opravy, záruka 24 mesiacov. Objednajte sa online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-tailwind.config = {
-  theme: { extend: {
-    colors: { ink:'#0b0b0c', graphite:'#1b1d20', steel:'#2a2d31', mist:'#a7abb1', brand:'#ff6a00' },
-    fontFamily: { display:['"Barlow Condensed"','Impact','sans-serif'], body:['Barlow','system-ui','sans-serif'] }
-  } }
-}
+tailwind.config={theme:{extend:{
+  colors:{g:'#111111',c:'#F3F3F1',o:'#FF4D00'},
+  fontFamily:{sg:['"Space Grotesk"','system-ui','sans-serif'],mono:['"JetBrains Mono"','ui-monospace','monospace']}
+}}}
 </script>
 <style>
-  html{scroll-behavior:smooth}
-  body{font-family:'Barlow',system-ui,sans-serif;background:#0b0b0c;color:#f2f3f4}
-  .font-display{letter-spacing:.01em}
-  :focus-visible{outline:2px solid #ff6a00;outline-offset:3px}
-  .card{transition:transform .3s ease,border-color .3s ease,background .3s ease}
-  .card:hover{transform:translateY(-6px);border-color:#ff6a00;background:#202327}
-  .card:hover .ico{background:#ff6a00;color:#0b0b0c;transform:rotate(-6deg) scale(1.05)}
-  .ico{transition:all .3s ease}
-  .btn{transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
-  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(255,106,0,.6);background:#ff7f26}
-  .wheel{animation:spin 24s linear infinite}
-  .hero-wheel:hover .wheel{animation-duration:3s}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-  .rise{animation:rise .8s ease both}
-  .rise-2{animation-delay:.15s}.rise-3{animation-delay:.3s}
-  input,select,textarea{background:#14161a;border:1px solid #33373d;border-radius:.75rem;padding:.8rem 1rem;width:100%;color:#fff;transition:border-color .2s}
-  input:focus,select:focus,textarea:focus{border-color:#ff6a00;outline:none}
-  label{font-size:.875rem;color:#a7abb1;display:block;margin-bottom:.4rem}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{font-family:'Space Grotesk',system-ui,sans-serif;background:#111;color:#F3F3F1;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  @media(min-width:768px){body{padding-bottom:0}}
+  :focus-visible{outline:2px solid #FF4D00;outline-offset:3px}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.02em}
+  .h-xl{font-weight:700;line-height:.92;letter-spacing:-.045em}
+  .pulse{animation:pulse 2s ease-out infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}100%{box-shadow:0 0 0 9px rgba(34,197,94,0)}}
+  .cell{border:1px solid #111;position:relative;overflow:hidden;transition:border-color .25s}
+  .cell:hover{border-color:#FF4D00;z-index:1}
+  .cell img{filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .8s}
+  .cell:hover img{filter:none;transform:scale(1.04)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font-weight:600;transition:background .2s,color .2s,border-color .2s,transform .2s}
+  .btn:active{transform:scale(.98)}
+  .opt{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:54px;padding:.4rem 0;border-bottom:1px solid #d4d4d0;cursor:pointer}
+  .box{width:22px;height:22px;border:1.5px solid #111;display:grid;place-items:center;flex:none;transition:background .15s,border-color .15s}
+  .box svg{opacity:0;transition:opacity .15s}
+  input:checked+.opt-in .box{background:#FF4D00;border-color:#FF4D00}
+  input:checked+.opt-in .box svg{opacity:1}
+  input:focus-visible+.opt-in .box{outline:2px solid #FF4D00;outline-offset:2px}
+  .seg input:checked+span{background:#111;color:#F3F3F1}
+  .seg input:focus-visible+span{outline:2px solid #FF4D00;outline-offset:-4px}
+  .faq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+  .faq-body>div{overflow:hidden}
+  .faq.open .faq-body{grid-template-rows:1fr}
+  .faq.open .plus{transform:rotate(45deg)}
+  .plus{transition:transform .3s}
+  .field{width:100%;background:transparent;border:0;border-bottom:1.5px solid #111;padding:.8rem 0;font:inherit;font-size:1.125rem;color:#111;border-radius:0}
+  .field:focus{outline:none;border-color:#FF4D00}
+  .field::placeholder{color:#8a8a86}
+  dialog{border:0;padding:0;background:transparent;max-width:min(92vw,460px);width:100%}
+  dialog::backdrop{background:rgba(17,17,17,.72);backdrop-filter:blur(4px)}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body class="antialiased">
+<body>
 
 <!-- HEADER -->
-<header class="fixed top-0 inset-x-0 z-50 bg-ink/85 backdrop-blur border-b border-white/5">
-  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-    <a href="#top" class="flex items-center gap-2 font-display text-2xl font-bold">
-      <span class="w-9 h-9 rounded-lg bg-brand text-ink grid place-items-center">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
-      </span>
-      AutoServis <span class="text-brand">Liptov</span>
-    </a>
-    <nav class="hidden md:flex items-center gap-8 text-sm text-mist">
-      <a class="hover:text-white transition" href="#sluzby">Služby</a>
-      <a class="hover:text-white transition" href="#vyhody">Prečo my</a>
-      <a class="hover:text-white transition" href="#recenzie">Recenzie</a>
-      <a class="hover:text-white transition" href="#kontakt">Kontakt</a>
-    </nav>
-    <div class="flex items-center gap-3">
-      <a href="#objednavka" class="btn hidden sm:inline-block bg-brand text-ink font-semibold px-5 py-2.5 rounded-lg">Objednať sa</a>
-      <button id="menuBtn" class="md:hidden w-10 h-10 grid place-items-center rounded-lg border border-white/10" aria-label="Menu" aria-expanded="false">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
+<header class="fixed top-0 inset-x-0 z-40 bg-g/95 backdrop-blur border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+    <a href="#top" class="flex items-center gap-2 font-bold tracking-tight text-base sm:text-lg whitespace-nowrap"><span class="w-3 h-3 bg-o"></span>AutoServis Liptov</a>
+    <div class="tag flex items-center gap-2 text-c/80 min-w-0">
+      <span class="pulse w-2 h-2 rounded-full bg-green-500 flex-none"></span>
+      <span class="truncate"><span class="hidden sm:inline">Dielňa otvorená • Voľný termín dnes o 15:30</span><span class="sm:hidden">Otvorené • voľno 15:30</span></span>
     </div>
-  </div>
-  <div id="mobileMenu" class="hidden md:hidden border-t border-white/5 bg-ink px-5 py-4 space-y-3 text-mist">
-    <a class="block hover:text-white" href="#sluzby">Služby</a>
-    <a class="block hover:text-white" href="#vyhody">Prečo my</a>
-    <a class="block hover:text-white" href="#recenzie">Recenzie</a>
-    <a class="block hover:text-white" href="#kontakt">Kontakt</a>
-    <a class="block bg-brand text-ink font-semibold text-center py-3 rounded-lg" href="#objednavka">Objednať sa</a>
+    <nav class="hidden lg:flex items-center gap-7 text-sm text-c/70">
+      <a class="hover:text-o transition" href="#sluzby">Služby</a>
+      <a class="hover:text-o transition" href="#preco">Prečo my</a>
+      <a class="hover:text-o transition" href="#faq">FAQ</a>
+      <a class="hover:text-o transition" href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#objednavka" class="btn hidden md:inline-flex bg-o text-g px-5 h-10 text-sm hover:bg-c">Objednať sa</a>
   </div>
 </header>
 
 <main id="top">
 <!-- HERO -->
-<section class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-gradient-to-b from-graphite to-ink">
-  <div class="absolute -right-40 top-10 w-[34rem] h-[34rem] rounded-full bg-brand/10 blur-3xl"></div>
-  <div class="relative max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
-    <div>
-      <p class="rise inline-flex items-center gap-2 text-sm text-mist border border-white/10 rounded-full px-4 py-1.5 mb-6">
-        <span class="w-2 h-2 rounded-full bg-brand"></span> Ružomberok a celý Liptov
-      </p>
-      <h1 class="rise rise-2 font-display font-extrabold text-6xl sm:text-7xl lg:text-8xl leading-[.92]">
-        Vaše auto v dobrých rukách.<br><span class="text-brand">Rýchlo a čestne.</span>
-      </h1>
-      <p class="rise rise-3 mt-6 text-lg text-mist max-w-md">Servis, diagnostika a pneuservis na jednom mieste. Dopredu poviem cenu, potom robím.</p>
-      <div class="rise rise-3 mt-9 flex flex-wrap gap-4">
-        <a href="#objednavka" class="btn bg-brand text-ink font-semibold px-7 py-4 rounded-xl">Objednať sa online</a>
-        <a href="tel:+421900000000" class="btn border border-white/15 hover:border-brand px-7 py-4 rounded-xl font-semibold" style="background:transparent">Zavolať +421 900 000 000</a>
+<section class="pt-14 bg-g">
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-[1.15fr_1fr]">
+    <div class="px-4 sm:px-6 py-14 lg:py-24 lg:pr-16 flex flex-col justify-between gap-12">
+      <div>
+        <p class="tag text-o mb-6">// Ružomberok, Liptov</p>
+        <h1 class="h-xl" style="font-size:clamp(3.2rem,9.5vw,8.2rem)">Servis<br>bez&nbsp;prekvapení.</h1>
+        <p class="mt-8 text-lg text-c/70 max-w-md">Cenu schválite vopred. Opravu vám nafotíme. Auto vrátime včas, alebo vám požičiame naše.</p>
       </div>
-      <dl class="mt-12 grid grid-cols-3 gap-6 max-w-md">
-        <div><dt class="font-display text-4xl font-bold text-white">15+</dt><dd class="text-sm text-mist">rokov skúseností</dd></div>
-        <div><dt class="font-display text-4xl font-bold text-white">4 800</dt><dd class="text-sm text-mist">opravených áut</dd></div>
-        <div><dt class="font-display text-4xl font-bold text-white">12 m.</dt><dd class="text-sm text-mist">záruka na prácu</dd></div>
-      </dl>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a href="tel:+421900000000" class="btn bg-o text-g h-16 px-6 sm:px-8 text-base sm:text-lg hover:bg-c">
+          <svg class="w-5 h-5 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>
+          Zavolať <span class="font-mono font-medium">+421 900 000 000</span>
+        </a>
+        <a href="#objednavka" class="btn border border-white/25 text-c h-16 px-8 text-lg hover:border-o hover:text-o">Objednať sa online</a>
+      </div>
     </div>
 
-    <!-- wheel -->
-    <div class="hero-wheel relative mx-auto w-full max-w-md aspect-square">
-      <svg viewBox="0 0 400 400" class="w-full h-full drop-shadow-[0_30px_60px_rgba(255,106,0,.25)]" aria-label="Koleso" role="img">
-        <circle cx="200" cy="200" r="190" fill="#121315" stroke="#2a2d31" stroke-width="2"/>
-        <circle cx="200" cy="200" r="170" fill="none" stroke="#1f2124" stroke-width="22" stroke-dasharray="6 8"/>
-        <g class="wheel" style="transform-origin:200px 200px">
-          <circle cx="200" cy="200" r="125" fill="#1b1d20" stroke="#ff6a00" stroke-width="6"/>
-          <g stroke="#ff6a00" stroke-width="16" stroke-linecap="round">
-            <line x1="200" y1="200" x2="200" y2="95"/><line x1="200" y1="200" x2="291" y2="147"/>
-            <line x1="200" y1="200" x2="291" y2="253"/><line x1="200" y1="200" x2="200" y2="305"/>
-            <line x1="200" y1="200" x2="109" y2="253"/><line x1="200" y1="200" x2="109" y2="147"/>
-          </g>
-          <circle cx="200" cy="200" r="34" fill="#0b0b0c" stroke="#ff6a00" stroke-width="4"/>
-          <g fill="#ff6a00"><circle cx="200" cy="180" r="4"/><circle cx="217" cy="190" r="4"/><circle cx="217" cy="210" r="4"/><circle cx="200" cy="220" r="4"/><circle cx="183" cy="210" r="4"/><circle cx="183" cy="190" r="4"/></g>
-        </g>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<!-- SLUŽBY -->
-<section id="sluzby" class="py-20 md:py-28 bg-ink">
-  <div class="max-w-6xl mx-auto px-5">
-    <h2 class="font-display text-5xl md:text-6xl font-bold">Čo opravujeme</h2>
-    <p class="mt-3 text-mist max-w-xl">Orientačné ceny s DPH. Presnú cenu poviem po obhliadke, ešte pred opravou.</p>
-
-    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <article class="card bg-graphite border border-white/5 rounded-2xl p-7">
-        <div class="ico w-14 h-14 rounded-xl bg-steel text-brand grid place-items-center"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6 6.3 6 10.8a6 6 0 0 1-12 0C6 9 12 2.7 12 2.7z"/></svg></div>
-        <h3 class="mt-5 font-display text-3xl font-semibold">Výmena oleja</h3>
-        <p class="mt-2 text-mist text-sm">Olej, olejový filter a kontrola kvapalín.</p>
-        <p class="mt-5 text-brand font-display text-3xl font-bold">od 39 €</p>
-      </article>
-      <article class="card bg-graphite border border-white/5 rounded-2xl p-7">
-        <div class="ico w-14 h-14 rounded-xl bg-steel text-brand grid place-items-center"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
-        <h3 class="mt-5 font-display text-3xl font-semibold">Diagnostika</h3>
-        <p class="mt-2 text-mist text-sm">Počítačová diagnostika, čítanie chýb a kontrolka motora.</p>
-        <p class="mt-5 text-brand font-display text-3xl font-bold">od 35 €</p>
-      </article>
-      <article class="card bg-graphite border border-white/5 rounded-2xl p-7">
-        <div class="ico w-14 h-14 rounded-xl bg-steel text-brand grid place-items-center"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg></div>
-        <h3 class="mt-5 font-display text-3xl font-semibold">Pneuservis</h3>
-        <p class="mt-2 text-mist text-sm">Prezutie, vyváženie a uskladnenie sezónnych pneumatík.</p>
-        <p class="mt-5 text-brand font-display text-3xl font-bold">od 25 €</p>
-      </article>
-      <article class="card bg-graphite border border-white/5 rounded-2xl p-7">
-        <div class="ico w-14 h-14 rounded-xl bg-steel text-brand grid place-items-center"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg></div>
-        <h3 class="mt-5 font-display text-3xl font-semibold">Brzdy</h3>
-        <p class="mt-2 text-mist text-sm">Výmena doštičiek a kotúčov, kontrola brzdovej kvapaliny.</p>
-        <p class="mt-5 text-brand font-display text-3xl font-bold">od 59 €</p>
-      </article>
-      <article class="card bg-graphite border border-white/5 rounded-2xl p-7">
-        <div class="ico w-14 h-14 rounded-xl bg-steel text-brand grid place-items-center"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 7l14.2 10M19.1 7 4.9 17M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg></div>
-        <h3 class="mt-5 font-display text-3xl font-semibold">Klimatizácia</h3>
-        <p class="mt-2 text-mist text-sm">Plnenie, dezinfekcia a kontrola tesnosti klimatizácie.</p>
-        <p class="mt-5 text-brand font-display text-3xl font-bold">od 49 €</p>
-      </article>
-      <article class="card bg-brand text-ink rounded-2xl p-7 flex flex-col justify-between" style="border:1px solid #ff6a00">
-        <div>
-          <h3 class="font-display text-4xl font-bold leading-none">Nevidíte svoju poruchu?</h3>
-          <p class="mt-3 font-medium">Napíšte nám, čo sa deje. Poradíme zdarma.</p>
+    <!-- CALCULATOR -->
+    <div class="bg-c text-g px-4 sm:px-8 py-10 lg:py-24" id="kalkulacka">
+      <div class="flex items-baseline justify-between gap-3">
+        <h2 class="text-2xl font-bold tracking-tight">Kalkulačka servisu</h2>
+        <span class="tag text-g/50 whitespace-nowrap">// orientačná cena</span>
+      </div>
+      <fieldset class="mt-6">
+        <legend class="tag text-g/60 mb-2">Typ vozidla</legend>
+        <div class="seg grid grid-cols-3 border border-g">
+          <label class="cursor-pointer"><input class="sr-only" type="radio" name="veh" value="1" checked><span class="flex items-center justify-center h-12 text-sm font-semibold transition">Osobné</span></label>
+          <label class="cursor-pointer border-x border-g"><input class="sr-only" type="radio" name="veh" value="1.25"><span class="flex items-center justify-center h-12 text-sm font-semibold transition">SUV</span></label>
+          <label class="cursor-pointer"><input class="sr-only" type="radio" name="veh" value="1.45"><span class="flex items-center justify-center h-12 text-sm font-semibold transition">Dodávka</span></label>
         </div>
-        <a href="#objednavka" class="mt-6 inline-block bg-ink text-white text-center font-semibold px-6 py-3 rounded-lg hover:bg-graphite transition">Napísať nám</a>
+      </fieldset>
+      <fieldset class="mt-8">
+        <legend class="tag text-g/60 mb-1">Služby</legend>
+        <div id="svcList"></div>
+      </fieldset>
+      <div class="mt-8 flex items-end justify-between border-t-2 border-g pt-5">
+        <span class="tag text-g/60">Spolu približne</span>
+        <output id="total" class="font-mono font-bold leading-none" style="font-size:clamp(2.4rem,7vw,3.4rem)" aria-live="polite">0 €</output>
+      </div>
+      <p class="tag text-g/50 mt-2">Cena s DPH. Presnú ponuku dostanete pred opravou.</p>
+      <button id="reserveBtn" class="btn w-full mt-6 bg-g text-c h-16 text-lg hover:bg-o hover:text-g disabled:opacity-40 disabled:hover:bg-g disabled:hover:text-c" disabled>Rezervovať za túto cenu</button>
+    </div>
+  </div>
+</section>
+
+<!-- SLUŽBY (bento) -->
+<section id="sluzby" class="bg-c text-g py-16 md:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+      <h2 class="h-xl" style="font-size:clamp(2.6rem,6vw,5rem)">Čo robíme</h2>
+      <p class="tag text-g/60">// päť vecí, ktoré robíme poriadne</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-6">
+      <article class="cell md:col-span-3 md:row-span-2 bg-g text-c min-h-[420px] flex flex-col justify-between">
+        <img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=1000&q=70" alt="Mechanik pracuje pod kapotou vozidla" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-45" onerror="this.remove()">
+        <div class="relative p-6 flex justify-between tag"><span>// 01</span><span class="text-o">od 39 €</span></div>
+        <div class="relative p-6"><h3 class="text-4xl font-bold tracking-tight">Výmena oleja a filtrov</h3><p class="mt-2 text-c/80 max-w-sm">Olej podľa normy výrobcu, olejový, vzduchový a kabínový filter. Hotové približne za 45 minút.</p></div>
+      </article>
+      <article class="cell md:col-span-3 bg-c p-6 flex flex-col justify-between min-h-[200px]">
+        <div class="flex justify-between tag"><span>// 02</span><span class="text-o">od 35 €</span></div>
+        <div><h3 class="text-3xl font-bold tracking-tight">Diagnostika</h3><p class="mt-2 text-g/70 max-w-md">Čítanie chýb, kontrola senzorov a skúšobná jazda. Výsledok dostanete písomne.</p></div>
+      </article>
+      <article class="cell md:col-span-3 bg-o text-g p-6 flex flex-col justify-between min-h-[200px]">
+        <div class="flex justify-between tag"><span>// 03</span><span>od 49 €</span></div>
+        <div><h3 class="text-3xl font-bold tracking-tight">Klimatizácia</h3><p class="mt-2 max-w-md">Plnenie, dezinfekcia a kontrola tesnosti. Pred letom aj po ňom.</p></div>
+      </article>
+      <article class="cell md:col-span-4 bg-g text-c min-h-[300px] flex flex-col justify-between">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=70" alt="Auto v dielni" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-35" onerror="this.remove()">
+        <div class="relative p-6 flex justify-between tag"><span>// 04</span><span class="text-o">od 25 €</span></div>
+        <div class="relative p-6"><h3 class="text-3xl font-bold tracking-tight">Pneuservis</h3><p class="mt-2 text-c/80 max-w-md">Prezutie, vyváženie, oprava a uskladnenie sezónnych kolies. V pracovné dni do 15:00 bez objednania.</p></div>
+      </article>
+      <article class="cell md:col-span-2 bg-c p-6 flex flex-col justify-between min-h-[200px]">
+        <div class="flex justify-between tag"><span>// 05</span><span class="text-o">od 59 €</span></div>
+        <div><h3 class="text-3xl font-bold tracking-tight">Brzdy</h3><p class="mt-2 text-g/70">Doštičky, kotúče, brzdová kvapalina.</p></div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- VÝHODY -->
-<section id="vyhody" class="py-20 md:py-28 bg-graphite">
-  <div class="max-w-6xl mx-auto px-5">
-    <h2 class="font-display text-5xl md:text-6xl font-bold max-w-2xl">Prečo si nás vyberajú vodiči z Liptova</h2>
-    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-      <div class="group">
-        <div class="w-12 h-12 rounded-full border border-brand text-brand grid place-items-center transition group-hover:bg-brand group-hover:text-ink"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <h3 class="mt-4 font-display text-2xl font-semibold">Rýchle termíny</h3>
-        <p class="mt-2 text-mist text-sm">Väčšinu opráv robíme v ten istý deň. Pneuservis aj bez objednania.</p>
-      </div>
-      <div class="group">
-        <div class="w-12 h-12 rounded-full border border-brand text-brand grid place-items-center transition group-hover:bg-brand group-hover:text-ink"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
-        <h3 class="mt-4 font-display text-2xl font-semibold">Záruka 12 mesiacov</h3>
-        <p class="mt-2 text-mist text-sm">Na prácu aj diely. Ak sa niečo pokazí, opravíme to bez poplatku.</p>
-      </div>
-      <div class="group">
-        <div class="w-12 h-12 rounded-full border border-brand text-brand grid place-items-center transition group-hover:bg-brand group-hover:text-ink"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-        <h3 class="mt-4 font-display text-2xl font-semibold">Cena vopred</h3>
-        <p class="mt-2 text-mist text-sm">Žiadne skryté poplatky. Opravu začneme až po vašom súhlase.</p>
-      </div>
-      <div class="group">
-        <div class="w-12 h-12 rounded-full border border-brand text-brand grid place-items-center transition group-hover:bg-brand group-hover:text-ink"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div>
-        <h3 class="mt-4 font-display text-2xl font-semibold">Moderné vybavenie</h3>
-        <p class="mt-2 text-mist text-sm">Diagnostika pre väčšinu značiek a kvalitné diely od overených dodávateľov.</p>
+<!-- PREČO -->
+<section id="preco" class="bg-g py-16 md:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-20">
+    <div>
+      <p class="tag text-o mb-4">// Prečo my</p>
+      <h2 class="h-xl" style="font-size:clamp(2.4rem,5.4vw,4.6rem)">Prečo vodiči v Ružomberku chodia k nám</h2>
+      <div class="mt-10 relative aspect-[4/3] bg-[#1b1b1b] overflow-hidden hidden sm:block">
+        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1000&q=70" alt="Autoservis, vozidlo na zdvíhacej plošine" loading="lazy" class="w-full h-full object-cover grayscale" onerror="this.remove()">
       </div>
     </div>
+    <dl class="divide-y divide-white/15 border-y border-white/15 self-start">
+      <div class="py-7 grid grid-cols-[104px_1fr] sm:grid-cols-[150px_1fr] gap-4 items-baseline"><dt class="font-mono text-xl sm:text-3xl font-bold text-o">WhatsApp</dt><dd><p class="font-bold text-xl">Fotodokumentácia opravy</p><p class="text-c/65 mt-1">Pošleme vám fotky pred, počas a po oprave. Vidíte presne, čo sme vymenili.</p></dd></div>
+      <div class="py-7 grid grid-cols-[104px_1fr] sm:grid-cols-[150px_1fr] gap-4 items-baseline"><dt class="font-mono text-xl sm:text-3xl font-bold text-o">0 € navyše</dt><dd><p class="font-bold text-xl">Cena schválená vopred bez prekvapení</p><p class="text-c/65 mt-1">Nič nenavyšujeme bez vášho súhlasu.</p></dd></div>
+      <div class="py-7 grid grid-cols-[104px_1fr] sm:grid-cols-[150px_1fr] gap-4 items-baseline"><dt class="font-mono text-xl sm:text-3xl font-bold text-o">0 €</dt><dd><p class="font-bold text-xl">Náhradné vozidlo zdarma</p><p class="text-c/65 mt-1">Pri dlhšej oprave vám požičiame auto, aby ste sa dostali do práce.</p></dd></div>
+      <div class="py-7 grid grid-cols-[104px_1fr] sm:grid-cols-[150px_1fr] gap-4 items-baseline"><dt class="font-mono text-xl sm:text-3xl font-bold text-o">24 mes.</dt><dd><p class="font-bold text-xl">Záruka 24 mesiacov</p><p class="text-c/65 mt-1">Na prácu aj namontované diely. Písomne, na faktúre.</p></dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- RECENZIE -->
-<section id="recenzie" class="py-20 md:py-28 bg-ink">
-  <div class="max-w-6xl mx-auto px-5">
-    <h2 class="font-display text-5xl md:text-6xl font-bold">Čo hovoria zákazníci</h2>
-    <p class="mt-3 text-mist text-sm">Ukážkové recenzie. Nahraďte ich skutočnými.</p>
-    <div class="mt-12 grid md:grid-cols-3 gap-5">
-      <figure class="card bg-graphite border border-white/5 rounded-2xl p-7">
-        <div class="flex gap-1 text-brand" aria-label="5 hviezdičiek">★★★★★</div>
-        <blockquote class="mt-4 text-white/90">Prišiel som s rozsvietenou kontrolkou motora. Poradili mi presne, čo robiť, a cena bola rovnaká ako pri telefonáte.</blockquote>
-        <figcaption class="mt-5 text-sm text-mist">Martin K., Ružomberok</figcaption>
-      </figure>
-      <figure class="card bg-graphite border border-white/5 rounded-2xl p-7">
-        <div class="flex gap-1 text-brand" aria-label="5 hviezdičiek">★★★★★</div>
-        <blockquote class="mt-4 text-white/90">Prezutie na zimné pneumatiky mi trvalo 30 minút. Čisto, rýchlo a ústretoví ľudia.</blockquote>
-        <figcaption class="mt-5 text-sm text-mist">Jana H., Liptovský Mikuláš</figcaption>
-      </figure>
-      <figure class="card bg-graphite border border-white/5 rounded-2xl p-7">
-        <div class="flex gap-1 text-brand" aria-label="5 hviezdičiek">★★★★★</div>
-        <blockquote class="mt-4 text-white/90">Výmena brzdových doštičiek a kotúčov, auto brzdí ako nové. Konečne servis, ktorému môžem veriť.</blockquote>
-        <figcaption class="mt-5 text-sm text-mist">Peter S., Lisková</figcaption>
-      </figure>
+<!-- FAQ -->
+<section id="faq" class="bg-c text-g py-16 md:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1fr_1.6fr] gap-10 lg:gap-20">
+    <div><p class="tag text-g/60 mb-4">// FAQ</p><h2 class="h-xl" style="font-size:clamp(2.4rem,5vw,4.2rem)">Časté otázky</h2></div>
+    <div class="border-t border-g">
+      <div class="faq border-b border-g"><button class="w-full flex justify-between items-center gap-6 py-6 text-left text-lg sm:text-xl font-semibold" aria-expanded="false"><span>Môžem prísť bez objednania?</span><span class="plus font-mono text-2xl text-o">+</span></button><div class="faq-body"><div><p class="pb-6 text-g/70 max-w-xl">Na pneuservis áno, v pracovné dni do 15:00. Na ostatné služby sa radšej objednajte, aby sme na vás mali čas.</p></div></div></div>
+      <div class="faq border-b border-g"><button class="w-full flex justify-between items-center gap-6 py-6 text-left text-lg sm:text-xl font-semibold" aria-expanded="false"><span>Ako dlho trvá výmena oleja?</span><span class="plus font-mono text-2xl text-o">+</span></button><div class="faq-body"><div><p class="pb-6 text-g/70 max-w-xl">Zvyčajne okolo 45 minút. Môžete počkať v čakárni alebo sa vrátiť neskôr.</p></div></div></div>
+      <div class="faq border-b border-g"><button class="w-full flex justify-between items-center gap-6 py-6 text-left text-lg sm:text-xl font-semibold" aria-expanded="false"><span>Aké diely montujete?</span><span class="plus font-mono text-2xl text-o">+</span></button><div class="faq-body"><div><p class="pb-6 text-g/70 max-w-xl">Originálne alebo kvalitné ekvivalenty overených značiek. Pred opravou vám ponúkneme možnosti s cenou a vy si vyberiete.</p></div></div></div>
+      <div class="faq border-b border-g"><button class="w-full flex justify-between items-center gap-6 py-6 text-left text-lg sm:text-xl font-semibold" aria-expanded="false"><span>Ako môžem zaplatiť?</span><span class="plus font-mono text-2xl text-o">+</span></button><div class="faq-body"><div><p class="pb-6 text-g/70 max-w-xl">Kartou alebo v hotovosti. Faktúru dostanete e-mailom, na požiadanie aj na firmu.</p></div></div></div>
+      <div class="faq border-b border-g"><button class="w-full flex justify-between items-center gap-6 py-6 text-left text-lg sm:text-xl font-semibold" aria-expanded="false"><span>Čo ak sa porucha vráti?</span><span class="plus font-mono text-2xl text-o">+</span></button><div class="faq-body"><div><p class="pb-6 text-g/70 max-w-xl">Na našu prácu máte záruku 24 mesiacov. Ak sa to isté pokazí, opravíme to bez poplatku za prácu.</p></div></div></div>
     </div>
   </div>
 </section>
 
 <!-- OBJEDNÁVKA -->
-<section id="objednavka" class="py-20 md:py-28 bg-graphite">
-  <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-5 gap-12">
-    <div class="lg:col-span-2">
-      <h2 class="font-display text-5xl md:text-6xl font-bold">Objednajte sa online</h2>
-      <p class="mt-4 text-mist">Vyplňte formulár a ozveme sa vám do jedného pracovného dňa. Môžete aj zavolať.</p>
-      <a href="tel:+421900000000" class="mt-8 inline-flex items-center gap-3 text-xl font-semibold hover:text-brand transition">
-        <span class="w-11 h-11 rounded-full bg-brand text-ink grid place-items-center"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
-        +421 900 000 000
-      </a>
+<section id="objednavka" class="bg-o text-g py-16 md:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-20">
+    <div>
+      <p class="tag mb-4">// Objednávka</p>
+      <h2 class="h-xl" style="font-size:clamp(2.6rem,6vw,5.2rem)">Objednajte sa online</h2>
+      <p class="mt-6 text-lg max-w-sm">Ozveme sa vám do jedného pracovného dňa. Ak to horí, zavolajte.</p>
+      <a href="tel:+421900000000" class="mt-8 inline-block font-mono text-2xl sm:text-3xl font-bold border-b-2 border-g">+421 900 000 000</a>
     </div>
-
-    <form id="bookingForm" class="lg:col-span-3 bg-ink border border-white/5 rounded-2xl p-6 md:p-9 grid sm:grid-cols-2 gap-5" novalidate>
-      <div><label for="meno">Meno a priezvisko</label><input id="meno" name="meno" type="text" required autocomplete="name" placeholder="Ján Novák"></div>
-      <div><label for="tel">Telefón</label><input id="tel" name="tel" type="tel" required autocomplete="tel" placeholder="+421 9xx xxx xxx"></div>
-      <div><label for="auto">Značka a model auta</label><input id="auto" name="auto" type="text" placeholder="Škoda Octavia, 2016"></div>
-      <div><label for="sluzba">Služba</label>
-        <select id="sluzba" name="sluzba" required>
-          <option value="">Vyberte službu</option>
-          <option>Výmena oleja</option><option>Diagnostika</option><option>Pneuservis</option><option>Brzdy</option><option>Klimatizácia</option><option>Iné</option>
-        </select>
-      </div>
-      <div class="sm:col-span-2"><label for="datum">Požadovaný termín</label><input id="datum" name="datum" type="date"></div>
-      <div class="sm:col-span-2"><label for="sprava">Správa (nepovinné)</label><textarea id="sprava" name="sprava" rows="3" placeholder="Stručne opíšte problém"></textarea></div>
-      <div class="sm:col-span-2">
-        <button type="submit" class="btn w-full bg-brand text-ink font-semibold py-4 rounded-xl text-lg">Odoslať objednávku</button>
-        <p id="formMsg" class="mt-4 text-sm min-h-[1.25rem]" role="status" aria-live="polite"></p>
-      </div>
+    <form id="bookingForm" class="bg-c p-5 sm:p-9 grid gap-1" novalidate>
+      <label class="tag text-g/60" for="meno">Meno a priezvisko</label>
+      <input id="meno" class="field" type="text" autocomplete="name" placeholder="Ján Novák">
+      <label class="tag text-g/60 mt-5" for="tel">Telefón</label>
+      <input id="tel" class="field" type="tel" autocomplete="tel" inputmode="tel" placeholder="+421 9xx xxx xxx">
+      <label class="tag text-g/60 mt-5" for="auto">Značka a model auta</label>
+      <input id="auto" class="field" type="text" placeholder="Škoda Octavia, 2016">
+      <label class="tag text-g/60 mt-5" for="problem">Problém alebo vybrané služby</label>
+      <textarea id="problem" class="field resize-none" rows="4" placeholder="Opíšte, čo sa deje"></textarea>
+      <p id="formErr" class="text-sm font-semibold text-red-700 min-h-[1.25rem] mt-2" role="alert"></p>
+      <button type="submit" class="btn bg-g text-c h-16 text-lg hover:bg-o hover:text-g">Odoslať objednávku</button>
     </form>
   </div>
 </section>
 </main>
 
-<!-- FOOTER -->
-<footer id="kontakt" class="bg-ink border-t border-white/5 pt-16 pb-8">
-  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-3 gap-10">
-    <div>
-      <p class="font-display text-3xl font-bold">AutoServis <span class="text-brand">Liptov</span></p>
-      <p class="mt-3 text-mist text-sm max-w-xs">Autoservis a pneuservis pre vodičov z Ružomberka a okolia.</p>
+<!-- KONTAKT -->
+<footer id="kontakt" class="bg-g">
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-2">
+    <div class="px-4 sm:px-6 py-14 lg:py-20 grid gap-10 content-start">
+      <div><p class="tag text-o mb-3">// Adresa</p><p class="text-2xl sm:text-3xl font-bold tracking-tight">Priemyselná 12<br>034 01 Ružomberok</p></div>
+      <div>
+        <p class="tag text-o mb-3">// Otváracie hodiny</p>
+        <ul class="font-mono text-sm sm:text-base divide-y divide-white/15 border-y border-white/15 max-w-md">
+          <li class="flex justify-between py-3"><span class="text-c/60">Po–Pi</span><span>07:30–17:00</span></li>
+          <li class="flex justify-between py-3"><span class="text-c/60">So</span><span>08:00–12:00</span></li>
+          <li class="flex justify-between py-3"><span class="text-c/60">Ne</span><span>zatvorené</span></li>
+        </ul>
+      </div>
+      <div class="font-mono text-sm sm:text-base grid gap-1"><a class="hover:text-o" href="tel:+421900000000">+421 900 000 000</a><a class="hover:text-o" href="mailto:info@autoservisliptov.sk">info@autoservisliptov.sk</a></div>
     </div>
-    <div class="space-y-4 text-sm">
-      <h3 class="font-display text-2xl font-semibold">Kontakt</h3>
-      <p class="flex gap-3 text-mist"><svg class="w-5 h-5 text-brand shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Priemyselná 12<br>034 01 Ružomberok</span></p>
-      <p class="flex gap-3"><svg class="w-5 h-5 text-brand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a class="hover:text-brand transition" href="tel:+421900000000">+421 900 000 000</a></p>
-      <p class="flex gap-3"><svg class="w-5 h-5 text-brand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a class="hover:text-brand transition" href="mailto:info@autoservisliptov.sk">info@autoservisliptov.sk</a></p>
-    </div>
-    <div class="text-sm">
-      <h3 class="font-display text-2xl font-semibold">Otváracie hodiny</h3>
-      <ul class="mt-4 space-y-2 text-mist">
-        <li class="flex justify-between border-b border-white/5 pb-2"><span>Pondelok – Piatok</span><span class="text-white">7:30 – 17:00</span></li>
-        <li class="flex justify-between border-b border-white/5 pb-2"><span>Sobota</span><span class="text-white">8:00 – 12:00</span></li>
-        <li class="flex justify-between"><span>Nedeľa</span><span class="text-white">Zatvorené</span></li>
-      </ul>
+    <div class="min-h-[320px] bg-[#1b1b1b]">
+      <iframe title="Mapa – Ružomberok" class="w-full h-full min-h-[320px] border-0" style="filter:grayscale(1) contrast(1.1)" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=19.285%2C49.065%2C19.325%2C49.085&layer=mapnik&marker=49.0746%2C19.3034"></iframe>
     </div>
   </div>
-  <p class="max-w-6xl mx-auto px-5 mt-12 pt-6 border-t border-white/5 text-xs text-mist">© <span id="year"></span> AutoServis Liptov. Všetky práva vyhradené.</p>
+  <p class="tag text-c/45 max-w-7xl mx-auto px-4 sm:px-6 py-6 border-t border-white/10">© <span id="year"></span> AutoServis Liptov</p>
 </footer>
 
+<!-- MOBILE BAR -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-2 bg-g border-t border-white/15" style="padding-bottom:env(safe-area-inset-bottom)">
+  <a href="tel:+421900000000" class="btn h-16 text-c border-r border-white/15">Zavolať</a>
+  <a href="#objednavka" class="btn h-16 bg-o text-g">Objednať sa</a>
+</div>
+
+<!-- CONFIRM -->
+<dialog id="okDialog">
+  <div class="bg-c text-g p-8 border-t-4 border-o">
+    <p class="tag text-o">// Prijaté</p>
+    <h3 class="mt-3 text-3xl font-bold tracking-tight">Ďakujeme, <span id="okName"></span>.</h3>
+    <p class="mt-3 text-g/70">Objednávku sme prijali. Ozveme sa vám do jedného pracovného dňa na číslo <span id="okTel" class="font-mono"></span>.</p>
+    <button id="okClose" class="btn mt-7 w-full bg-g text-c h-14 hover:bg-o hover:text-g">Zavrieť</button>
+  </div>
+</dialog>
+
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('year').textContent=new Date().getFullYear();
 
-  const btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
-  btn.addEventListener('click', () => {
-    const open = menu.classList.toggle('hidden') === false;
-    btn.setAttribute('aria-expanded', open);
+  // calculator
+  const SERVICES=[['Výmena oleja a filtrov',39],['Diagnostika',35],['Pneuservis',25],['Brzdy',59],['Klimatizácia',49]];
+  const list=document.getElementById('svcList'),total=document.getElementById('total'),btn=document.getElementById('reserveBtn');
+  SERVICES.forEach((s,i)=>{
+    list.insertAdjacentHTML('beforeend','<label class="opt"><input class="sr-only svc" type="checkbox" value="'+i+'"><span class="opt-in flex items-center gap-4"><span class="box"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg></span><span class="font-semibold">'+s[0]+'</span></span><span class="font-mono text-sm whitespace-nowrap price" data-base="'+s[1]+'"></span></label>');
   });
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', false); }));
+  const fmt=n=>Math.round(n)+' €';
+  function vehicle(){const r=document.querySelector('input[name=veh]:checked');return{k:+r.value,n:r.parentElement.textContent.trim()}}
+  function calc(){
+    const v=vehicle();let sum=0;
+    document.querySelectorAll('.price').forEach(p=>{p.textContent='od '+fmt(p.dataset.base*v.k)});
+    document.querySelectorAll('.svc:checked').forEach(c=>{sum+=SERVICES[c.value][1]*v.k});
+    total.textContent=fmt(sum);btn.disabled=!sum;
+  }
+  document.querySelectorAll('.svc,input[name=veh]').forEach(i=>i.addEventListener('change',calc));calc();
+  btn.addEventListener('click',()=>{
+    const v=vehicle(),names=[...document.querySelectorAll('.svc:checked')].map(c=>SERVICES[c.value][0]);
+    document.getElementById('problem').value='Typ vozidla: '+v.n+'\nSlužby: '+names.join(', ')+'\nOrientačná cena: '+total.textContent;
+    document.getElementById('objednavka').scrollIntoView({behavior:'smooth'});
+    setTimeout(()=>document.getElementById('meno').focus({preventScroll:true}),600);
+  });
 
-  const form = document.getElementById('bookingForm'), msg = document.getElementById('formMsg');
-  const dateInput = document.getElementById('datum');
-  dateInput.min = new Date().toISOString().split('T')[0];
-  form.addEventListener('submit', e => {
+  // FAQ
+  document.querySelectorAll('.faq button').forEach(b=>b.addEventListener('click',()=>{
+    const open=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',open);
+  }));
+
+  // form (demo: nothing is sent anywhere)
+  const form=document.getElementById('bookingForm'),err=document.getElementById('formErr'),dlg=document.getElementById('okDialog');
+  form.addEventListener('submit',e=>{
     e.preventDefault();
-    if (!form.meno.value.trim() || !form.tel.value.trim() || !form.sluzba.value) {
-      msg.style.color = '#ff8a3d';
-      msg.textContent = 'Vyplňte prosím meno, telefón a vyberte službu.';
-      return;
-    }
-    msg.style.color = '#6ee7a0';
-    msg.textContent = 'Ďakujeme, ' + form.meno.value.trim() + '! Objednávku sme prijali a ozveme sa vám čoskoro.';
-    form.reset();
+    const n=document.getElementById('meno').value.trim(),t=document.getElementById('tel').value.trim();
+    if(!n||t.replace(/\D/g,'').length<9){err.textContent='Vyplňte meno a platné telefónne číslo.';return}
+    err.textContent='';
+    document.getElementById('okName').textContent=n.split(' ')[0];document.getElementById('okTel').textContent=t;
+    dlg.showModal();form.reset();
   });
+  document.getElementById('okClose').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 </script>
 </body>
 </html>
